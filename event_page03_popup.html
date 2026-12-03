@@ -1,0 +1,634 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="https://www.w3.org/1999/xhtml">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <link rel="shortcut icon" href="https://gaweb.juneinter.com/getamped/main/favicon/getamped.ico" type="image/x-icon">
+    <link rel="icon" href="https://gaweb.juneinter.com/getamped/main/favicon/getamped.ico" type="image/x-icon">
+    <title>이벤트 교환 상점 & 교환 보상</title>
+    <style type="text/css">
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            min-width: 760px;
+            overflow-y: scroll;
+            -ms-overflow-style: none;
+            /* 인터넷 익스플로러 */
+            scrollbar-width: none;
+            /* 파이어폭스 */
+        }
+
+        html::-webkit-scrollbar,
+        body::-webkit-scrollbar {
+            display: none;
+            /* 크롬, 사파리, 오페라, 엣지 */
+        }
+
+        /* 스크롤바 제거 */
+        h1,
+        h2,
+        p,
+        td,
+        tr,
+        th,
+        table {
+            margin: 0;
+            padding: 0
+        }
+
+        li {
+            list-style: none;
+        }
+
+        a,
+        img {
+            image-rendering: pixelated;
+            border: none;
+            text-decoration: none;
+        }
+
+        table {
+            border-spacing: 0;
+            border-collapse: collapse;
+            box-sizing: border-box;
+        }
+
+        .event_popup {
+            position: relative;
+            margin-bottom: 15px;
+            padding: 0 13px;
+            width: 720px;
+            font-family: 'Noto Sans KR';
+            font-weight: 400;
+            line-height: 20px;
+            overflow: hidden;
+            margin: 0 auto;
+        }
+
+        .event_popup .header {
+            position: relative;
+            width: 700px;
+            height: 100px;
+            padding-left: 20px;
+        }
+
+        .event_popup .header h1 {
+            position: relative;
+            padding-top: 36px;
+            font-size: 26px;
+            font-weight: 700;
+            color: #333;
+            line-height: 50px;
+            margin-bottom: 10px;
+            text-align: center;
+            letter-spacing: -0.06em;
+        }
+
+        .event_popup .header h1>img {
+            margin-right: 10px;
+            margin-bottom: -8px;
+        }
+
+        .event_popup .item_more {
+            position: relative;
+            margin-bottom: 40px;
+            width: 720px;
+            font-family: 'Noto Sans KR';
+            font-weight: 400;
+            line-height: 20px;
+            overflow: hidden;
+        }
+
+        .event_popup .item_more table {
+            width: 720px;
+            table-layout: fixed
+        }
+
+        .event_popup .item_more table th {
+            font-family: 'Noto Sans KR';
+            font-weight: 400;
+            font-size: 14px;
+            color: #6b6f83;
+            line-height: 18px;
+        }
+
+        .event_popup .item_more table td {
+            font-family: 'Noto Sans KR';
+            font-weight: 400;
+            font-size: 14px;
+            color: #545454;
+            line-height: 16px;
+            background: #fff;
+        }
+
+        .event_popup .item_more table td.bg-y {
+            font-family: 'Noto Sans KR';
+            font-weight: 400;
+            font-size: 14px;
+            color: #545454;
+            line-height: 16px;
+            background: #fdffe0;
+        }
+
+        .event_popup .item_more table th .title {
+            display: inline-block;
+            font-size: 16px;
+        }
+
+        .event_popup .item_more table th {
+            padding: 11px 0;
+            border: 1px solid #969ca6;
+            background: #6e7d9c;
+            font-size: 14px;
+            color: #fff;
+            vertical-align: middle;
+        }
+
+        .event_popup .item_more table th span {
+            font-size: 15px;
+        }
+
+        .event_popup .item_more table td {
+            padding: 13px 10px 18px 10px;
+            border: 1px solid #d6d9df;
+            line-height: 15px;
+            color: #444;
+            font-size: 15px;
+            vertical-align: middle;
+        }
+
+        .event_popup .item_more table img {
+            padding-bottom: 2px;
+        }
+
+        .event_popup .item_more table br {
+            height: 2px;
+        }
+
+        .event_popup .item_more table tr>td>span.item-name {
+            height: 27px;
+            line-height: 24px;
+            display: block;
+            margin: auto auto;
+            padding: 3px 0 3px 0;
+        }
+
+        .event_popup .item_more table tr>td>span.item-name2 {
+            height: 32px;
+            line-height: 17px;
+            display: block;
+            margin: auto auto;
+            padding: 3px 0 3px 0;
+        }
+
+        .event_popup .item_more table tr>td>span.item-name3 {
+            height: 27px;
+            line-height: 15px;
+            display: block;
+            margin: auto auto;
+            padding: 0px 0 13px 0;
+        }
+
+        .item_more_foot {
+            padding-top: 24px;
+            width: calc(100% - 30px);
+            border-top: 1px solid #000;
+            text-align: center;
+            margin: 0 auto 20px auto;
+        }
+
+        .item_more h4 {
+            text-align: center;
+            color: red;
+            letter-spacing: -0.02em;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .item_more h4 span.point {
+            color: green;
+        }
+
+        .item_more h4 li {
+            padding-bottom: 5px;
+        }
+
+        /* 스킨 메달 인게임 착용샷 6종: 양옆 여백 잘라내고 중앙 기준 확대 */
+        #ingame_img>.item_more table td {
+            padding: 0;
+            overflow: hidden;
+            height: 350px;
+            /* 각 칸의 세로 높이 (필요 시 조절) */
+            vertical-align: middle;
+        }
+
+        #ingame_img>.item_more table img {
+            width: 100%;
+            height: 100%;
+            padding-bottom: 0;
+            display: block;
+            object-fit: cover;
+            /* 비율 유지하며 칸에 꽉 차게 (양옆 여백 자동 크롭) */
+            object-position: center center;
+            /* 이미지 정중앙 배치 */
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 1. 라이징 스타 티켓 교환 상점 -->
+    <div class="event_popup" id="item_accessory1">
+        <div class="header">
+            <h1><img src="./images/popup3/rising_star_ticket_shop/ticket.png"><span></span>라이징 스타 티켓 교환 상점</h1>
+        </div>
+        <div class="item_more">
+            <table cellpadding="0" cellspacing="0" border="0">
+                <thead>
+                    <tr>
+                        <th style="width: 22%;">
+                            <div class='title'>교환 보상</div>
+                        </th>
+                        <th style="width: 22%;">
+                            <div class='title'>교환 재화</div>
+                        </th>
+                        <th style="width: 56%;">
+                            <div class='title'>비고</div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class='' style='text-align: center'><span></span><img src="./images/popup3/rising_star_ticket_shop/rising_star.png"><br><span class="item-name2">라이징 스타의<br>보급상자</span></td>
+                        <td class='' style='text-align: center'><span></span><img src="./images/popup3/rising_star_ticket_shop/ticket.png"><br><span class="item-name2">라이징 스타 티켓<br>1개</span></td>
+                        <td class='' style='text-align: center; line-height: 22px;'>
+                            사용 시 확률에 따라 <span style="color: #e66b27; font-weight: 700;">하트 스탬프</span>를 획득 할 수 있으며,<br>
+                            게임 내 상점을 통해 하트 스탬프를 모아 다양한 보상으로 교환하실 수 있습니다.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <h4>※ 게임 내 [상점] → [메달샵] → [이벤트] 탭에서 확인 및 교환하실 수 있습니다.</h4>
+        </div>
+    </div>
+
+    <!-- 2. 하트 스탬프 교환 상점 -->
+    <div class="event_popup">
+        <div class="header">
+            <h1><img src="./images/popup3/heart_stamp_shop/stamp.png"><span></span>하트 스탬프 교환 상점</h1>
+        </div>
+        <div class="item_more">
+            <table cellpadding="0" cellspacing="0" border="0">
+                <thead>
+                    <tr>
+                        <th style="width: 34%;">
+                            <div class='title'>교환 보상</div>
+                        </th>
+                        <th style="width: 33%;">
+                            <div class='title'>교환 재화</div>
+                        </th>
+                        <th style="width: 33%;">
+                            <div class='title'>비고</div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class='' style='text-align: center'><span></span><img src="./images/popup3/heart_stamp_shop/1.png"><br><span class="item-name2">24th 고급<br>액세서리 상자</span></td>
+                        <td class='' style='text-align: center'><span></span><img src="./images/popup3/heart_stamp_shop/stamp.png"><br><span class="item-name2">하트 스탬프<br>360개</span></td>
+                        <td class='' style='text-align: center; color: red; font-weight: 600;'>1회 교환 가능</td>
+                    </tr>
+                    <tr>
+                        <td class='' style='text-align: center'><span></span><img src="./images/popup3/heart_stamp_shop/2.png"><br><span class="item-name2">하트 응원봉(블랙)<br>코디 액세서리</span></td>
+                        <td class='' style='text-align: center'><span></span><img src="./images/popup3/heart_stamp_shop/stamp.png"><br><span class="item-name2">하트 스탬프<br>200개</span></td>
+                        <td class='' style='text-align: center; color: red; font-weight: 600;'>1회 교환 가능</td>
+                    </tr>
+                    <tr>
+                        <td class='' style='text-align: center'><span></span><img src="./images/popup3/heart_stamp_shop/3.png"><br><span class="item-name">24주년 스킨 메달</span></td>
+                        <td class='' style='text-align: center'><span></span><img src="./images/popup3/heart_stamp_shop/stamp.png"><br><span class="item-name2">하트 스탬프<br>50개</span></td>
+                        <td class='' style='text-align: center; color: red; font-weight: 600;'>1회 교환 가능</td>
+                    </tr>
+                    <tr>
+                        <td class='' style='text-align: center'><span></span><img src="./images/popup3/heart_stamp_shop/8.png"><br><span class="item-name2">24주년 옵션 커스텀<br>카드 상자(2등급)</span></td>
+                        <td class='' style='text-align: center'><span></span><img src="./images/popup3/heart_stamp_shop/stamp.png"><br><span class="item-name2">하트 스탬프<br>50개</span></td>
+                        <td class='' style='text-align: center; color: red; font-weight: 600;'>1회 교환 가능</td>
+                    </tr>
+                    <tr>
+                        <td class='' style='text-align: center'><span></span><img src="./images/popup3/heart_stamp_shop/5.png"><br><span class="item-name">24주년 강화 카드</span></td>
+                        <td class='' style='text-align: center'><span></span><img src="./images/popup3/heart_stamp_shop/stamp.png"><br><span class="item-name2">하트 스탬프<br>15개</span></td>
+                        <td class='' style='text-align: center; color: red; font-weight: 600;'>주 1회 교환 가능</td>
+                    </tr>
+                    <tr>
+                        <td class='' style='text-align: center'><span></span><img src="./images/popup3/heart_stamp_shop/6.png"><br><span class="item-name2">속성 강화<br>방지 카드</span></td>
+                        <td class='' style='text-align: center'><span></span><img src="./images/popup3/heart_stamp_shop/stamp.png"><br><span class="item-name2">하트 스탬프<br>25개</span></td>
+                        <td class='' style='text-align: center; color: red; font-weight: 600;'>주 1회 교환 가능</td>
+                    </tr>
+                    <tr>
+                        <td class='' style='text-align: center'><span></span><img src="./images/popup3/heart_stamp_shop/7.png"><br><span class="item-name2">24주년 강화<br>보급상자</span></td>
+                        <td class='' style='text-align: center'><span></span><img src="./images/popup3/heart_stamp_shop/stamp.png"><br><span class="item-name2">하트 스탬프<br>2개</span></td>
+                        <td class='' style='text-align: center; color: red; font-weight: 600;'></td>
+                    </tr>
+                </tbody>
+            </table>
+            <h4>※ 게임 내 [상점] → [메달샵] → [이벤트] 탭에서 확인 및 교환하실 수 있습니다.</h4>
+        </div>
+    </div>
+
+    <!-- 3. 라이징 스타의 보급상자 (신규 구성품 추가 & 하단 8줄 5칸 병합) -->
+    <div class="event_popup">
+        <div class="header">
+            <h1><img src="./images/popup3/rising_star_ticket_shop/rising_star.png"><span></span>라이징 스타의 보급상자</h1>
+        </div>
+        <div class="item_more">
+            <table cellpadding="0" cellspacing="0" border="0">
+                <thead>
+                    <tr>
+                        <th colspan="5">
+                            <div class='title'>구성품 내용</div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class='' style='text-align: center'><span class="item-name2">겟앰 랜드 -<br>익스프레스</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">바솔트 모아이</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">와일드<br>고블린 리더</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">레이스 하메룬</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">트리플 암즈<br>DX</span></td>
+                    </tr>
+                    <tr>
+                        <td class='' style='text-align: center'><span class="item-name">레드 체이서</span></td>
+                        <td class='' style='text-align: center'><span class="item-name3">각성한<br>알라스토르<br>메이스</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">쉐도우 블릿</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">우로보로스<br>블리자드</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">골드 페더<br>스피어</span></td>
+                    </tr>
+                    <tr>
+                        <td class='' style='text-align: center'><span class="item-name">프로즌 제퍼</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">황금 팔무법구</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">홀리<br>크루시파이</span></td>
+                        <td class='' style='text-align: center'><span class="item-name3">전격의<br>와일드보어<br>터스크</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">쉐도우 토치</span></td>
+                    </tr>
+                    <tr>
+                        <td class='' style='text-align: center'><span class="item-name">네메시스 소울</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">염화궁</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">체인 사이드<br>쉐도우</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">쯔바이<br>샤이닝</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">프로즌<br>디펜더</span></td>
+                    </tr>
+                    <tr>
+                        <td class='' style='text-align: center'><span class="item-name">쉐도우 힐데</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">후크 블레이드<br>아이스</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">페일 라이트<br>서번트</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">자석 팔뚝<br>DX</span></td>
+                        <td class='' style='text-align: center'></td>
+                    </tr>
+                    <tr>
+                        <td colspan="5" style='text-align: center'><span class="item-name">24주년 강화 카드</span></td>
+                    </tr>
+                    <tr>
+                        <td colspan="5" style='text-align: center'><span class="item-name">24주년 옵션 커스텀 카드</span></td>
+                    </tr>
+                    <tr>
+                        <td colspan="5" style='text-align: center'><span class="item-name">+11 속성 공격강화 소재 6종 (베기, 화염, 냉기, 전기, 빛, 어둠)</span></td>
+                    </tr>
+                    <tr>
+                        <td colspan="5" style='text-align: center'><span class="item-name">+11 속성 내성강화 소재 6종 (베기, 화염, 냉기, 전기, 빛, 어둠)</span></td>
+                    </tr>
+                    <tr>
+                        <td colspan="5" style='text-align: center'><span class="item-name">+10 속성 공격강화 소재 6종 (베기, 화염, 냉기, 전기, 빛, 어둠)</span></td>
+                    </tr>
+                    <tr>
+                        <td colspan="5" style='text-align: center'><span class="item-name">+10 속성 내성강화 소재 6종 (베기, 화염, 냉기, 전기, 빛, 어둠)</span></td>
+                    </tr>
+                    <tr>
+                        <td colspan="5" style='text-align: center'><span class="item-name">하트 스탬프 1개</span></td>
+                    </tr>
+                </tbody>
+            </table>
+            <h4>※ 사용 시 구성품 중 1종 <span class="point">확률</span>에 따라 획득합니다.</h4>
+        </div>
+    </div>
+
+    <!-- 4. 24주년 스킨 메달 (인게임 착용샷) -->
+    <div class="event_popup" id="ingame_img">
+        <div class="header">
+            <h1><img src="./images/popup3/heart_stamp_shop/3.png"><span></span>24주년 스킨 메달</h1>
+        </div>
+        <div class="item_more">
+            <table cellpadding="0" cellspacing="0" border="0">
+                <thead>
+                    <tr>
+                        <th colspan="2">
+                            <div class='title'>인게임 착용샷</div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class='' style='text-align: center'><img src="./images/popup3/24th_skin_medal/3.png">소서러스</td>
+                        <td class='' style='text-align: center'><img src="./images/popup3/24th_skin_medal/2.png">마사미</td>
+                    </tr>
+                    <tr>
+                        <td class='' style='text-align: center'><img src="./images/popup3/24th_skin_medal/5.png">요코</td>
+                        <td class='' style='text-align: center'><img src="./images/popup3/24th_skin_medal/4.png"></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" class='' style='text-align: center'><img src="./images/popup3/24th_skin_medal/6.png"></td>
+                    </tr>
+                </tbody>
+            </table>
+            <h4>※ 게임 내 [상점] → [메달샵] → [이벤트] 탭에서 교환 가능한 스킨을 확인할 수 있습니다.</h4>
+        </div>
+    </div>
+
+    <!-- 4-2. 하트 응원봉(블랙) (인게임 착용샷) -->
+    <div class="event_popup" id="ingame_img">
+        <div class="header">
+            <h1><img src="./images/popup3/heart_stamp_shop/2.png"><span></span>하트 응원봉(블랙)</h1>
+        </div>
+        <div class="item_more">
+            <table cellpadding="0" cellspacing="0" border="0">
+                <thead>
+                    <tr>
+                        <th colspan="1">
+                            <div class='title'>인게임 착용샷</div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class='' style='text-align: center'><img src="./images/popup3/24th_skin_medal/7.png"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 5. 24th 고급 액세서리 상자 (구성품 수정 반영) -->
+    <div class="event_popup">
+        <div class="header">
+            <h1><img src="./images/popup3/heart_stamp_shop/1.png"><span></span>24th 고급 액세서리 상자</h1>
+        </div>
+        <div class="item_more">
+            <table cellpadding="0" cellspacing="0" border="0">
+                <thead>
+                    <tr>
+                        <th colspan="5">
+                            <div class='title'>구성품 내용</div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class='' style='text-align: center'><span class="item-name2">겟앰 랜드 -<br>익스프레스</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">바솔트 모아이</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">와일드<br>고블린 리더</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">레이스 하메룬</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">트리플 암즈<br>DX</span></td>
+                    </tr>
+                    <tr>
+                        <td class='' style='text-align: center'><span class="item-name">레드 체이서</span></td>
+                        <td class='' style='text-align: center'><span class="item-name3">각성한<br>알라스토르<br>메이스</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">쉐도우 블릿</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">우로보로스<br>블리자드</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">골드 페더<br>스피어</span></td>
+                    </tr>
+                    <tr>
+                        <td class='' style='text-align: center'><span class="item-name">프로즌 제퍼</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">황금 팔무법구</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">홀리<br>크루시파이</span></td>
+                        <td class='' style='text-align: center'><span class="item-name3">전격의<br>와일드보어<br>터스크</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">쉐도우 토치</span></td>
+                    </tr>
+                    <tr>
+                        <td class='' style='text-align: center'><span class="item-name">네메시스 소울</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">염화궁</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">체인 사이드<br>쉐도우</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">쯔바이<br>샤이닝</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">프로즌<br>디펜더</span></td>
+                    </tr>
+                    <tr>
+                        <td class='' style='text-align: center'><span class="item-name">쉐도우 힐데</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">후크 블레이드<br>아이스</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">페일 라이트<br>서번트</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">자석 팔뚝<br>DX</span></td>
+                        <td class='' style='text-align: center'></td>
+                    </tr>
+                </tbody>
+            </table>
+            <h4>※ 사용 시 구성품 중 1종 <span class="point">선택</span>하여 획득합니다.</h4>
+        </div>
+    </div>
+
+    <!-- 6. 24주년 옵션 커스텀 카드 상자(2등급) -->
+    <div class="event_popup">
+        <div class="header">
+            <h1><img src="./images/popup3/heart_stamp_shop/8.png"><span></span>24주년 옵션 커스텀 카드 상자(2등급)</h1>
+        </div>
+        <div class="item_more">
+            <table cellpadding="0" cellspacing="0" border="0">
+                <thead>
+                    <tr>
+                        <th colspan="5">
+                            <div class='title'>구성품 내용</div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class='' style='text-align: center'><span></span><img src="./images/popup3/24th_option_custom_box/1.png"><br><span class="item-name3">24th 옵션<br>커스텀 카드<br>(파멸 2등급)</span></td>
+                        <td class='' style='text-align: center'><span></span><img src="./images/popup3/24th_option_custom_box/2.png"><br><span class="item-name3">24th 옵션<br>커스텀 카드<br>(맹독 2등급)</span></td>
+                        <td class='' style='text-align: center'><span></span><img src="./images/popup3/24th_option_custom_box/3.png"><br><span class="item-name3">24th 옵션<br>커스텀 카드<br>(파워 2등급)</span></td>
+                        <td class='' style='text-align: center'><span></span><img src="./images/popup3/24th_option_custom_box/4.png"><br><span class="item-name3">24th 옵션<br>커스텀 카드<br>(테크닉 2등급)</span></td>
+                        <td class='' style='text-align: center'><span></span><img src="./images/popup3/24th_option_custom_box/5.png"><br><span class="item-name3">24th 옵션<br>커스텀 카드<br>(신속 2등급)</span></td>
+                    </tr>
+                    <tr>
+                        <td class='' style='text-align: center'><span></span><img src="./images/popup3/24th_option_custom_box/6.png"><br><span class="item-name3">24th 옵션<br>커스텀 카드<br>(점프 2등급)</span></td>
+                        <td class='' style='text-align: center'><span></span><img src="./images/popup3/24th_option_custom_box/7.png"><br><span class="item-name3">24th 옵션<br>커스텀 카드<br>(방어 2등급)</span></td>
+                        <td class='' style='text-align: center'></td>
+                        <td class='' style='text-align: center'></td>
+                        <td class='' style='text-align: center'></td>
+                    </tr>
+                </tbody>
+            </table>
+            <h4>※ 사용 시 구성품 중 1종 <span class="point">선택</span>하여 획득합니다.</h4>
+        </div>
+    </div>
+
+    <!-- 7. 24주년 강화 보급상자 (td 5개를 한 줄로 묶은 구성) -->
+    <div class="event_popup">
+        <div class="header">
+            <h1><img src="./images/popup3/heart_stamp_shop/7.png"><span></span>24주년 강화 보급상자</h1>
+        </div>
+        <div class="item_more">
+            <table cellpadding="0" cellspacing="0" border="0">
+                <thead>
+                    <tr>
+                        <th colspan="5">
+                            <div class='title'>구성품 내용</div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="bg-y" colspan="5" style='text-align: center; font-weight: 700; color: #222;'><span class="item-name">24주년 옵션 커스텀 카드</span></td>
+                    </tr>
+                    <tr>
+                        <td class="bg-y" colspan="5" style='text-align: center; font-weight: 700; color: #222;'><span class="item-name">24주년 강화 카드</span></td>
+                    </tr>
+                    <tr>
+                        <td colspan="5" style='text-align: center'><span class="item-name">+11 속성 공격강화 소재 6종 (베기, 화염, 냉기, 전기, 빛, 어둠)</span></td>
+                    </tr>
+                    <tr>
+                        <td colspan="5" style='text-align: center'><span class="item-name">+11 속성 내성강화 소재 6종 (베기, 화염, 냉기, 전기, 빛, 어둠)</span></td>
+                    </tr>
+                    <tr>
+                        <td colspan="5" style='text-align: center'><span class="item-name">+10 속성 공격강화 소재 6종 (베기, 화염, 냉기, 전기, 빛, 어둠)</span></td>
+                    </tr>
+                    <tr>
+                        <td colspan="5" style='text-align: center'><span class="item-name">+10 속성 내성강화 소재 6종 (베기, 화염, 냉기, 전기, 빛, 어둠)</span></td>
+                    </tr>
+                    <tr>
+                        <td colspan="5" style='text-align: center'><span class="item-name">최상급 공격강화 소재 6종 (베기, 화염, 냉기, 전기, 빛, 어둠)</span></td>
+                    </tr>
+                    <tr>
+                        <td colspan="5" style='text-align: center'><span class="item-name">최상급 내성강화 소재 6종 (베기, 화염, 냉기, 전기, 빛, 어둠)</span></td>
+                    </tr>
+                </tbody>
+            </table>
+            <h4>※ 사용 시 구성품 중 1종 <span class="point">확률</span>에 따라 획득합니다.</h4>
+        </div>
+    </div>
+
+    <!-- 8. 24주년 강화 카드 (표 없이 단독 설명 + 주의사항) -->
+    <div class="event_popup" id="item_accessory2">
+        <div class="header">
+            <h1><img src="./images/popup3/heart_stamp_shop/5.png"><span></span>24주년 강화 카드
+            </h1>
+        </div>
+        <div class="item_more" style="border-top: solid 1px #d6d9df; width:600px; margin:0 auto;">
+            <h3 style="font-weight: 500; color:#666; text-align:center; line-height: 25px;">
+                24주년을 기념하여 특별 제작된 강화 카드.<br>
+                정해진 확률에 따라 능력치 및 속성 강화 효과가 증가합니다.
+            </h3>
+            <h4>
+                ※ 거래 및 강화 분리가 가능합니다.
+            </h4>
+        </div>
+    </div>
+    <br>
+
+    <!-- 하단 닫기 버튼 -->
+    <div class="item_more_foot">
+        <span class="button l_d strong">
+            <a href="#clse" onclick="javascript:self.close();" style="width:178px"><img src="images/esc_bt.png" /></a>
+        </span>
+    </div>
+
+</body>
+
+</html>

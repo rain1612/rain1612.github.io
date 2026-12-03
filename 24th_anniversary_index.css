@@ -1,0 +1,832 @@
+/* CSS Document */
+@import url('https://cdn.jsdelivr.net/gh/sunn-us/SUIT/fonts/static/woff2/SUIT.css');
+@import url('https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@2.0/nanumsquare.css');
+
+/* 모든 기기 공통 CSS */
+html {
+    font-size: 16px;
+}
+
+body {
+    min-width: 0 !important;
+    caret-color: transparent;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    overflow-x: hidden !important;
+    background-color: #000;
+    font-family: 'NanumSquare', sans-serif;
+}
+
+:root {
+    --title_font_color: rgb(255, 245, 162);
+    --title_font_h1: rgb(255, 90, 29);
+    --item-half: 305px;
+}
+
+/* 폰트 */
+.fs17 { font-size: 17px !important; }
+.fs18 { font-size: 18px !important; }
+.fs20 { font-size: 20px !important; }
+.point { color: white !important; }
+.fw700 { font-weight: 700 !important; }
+.fcr { color: red !important; }
+.fcb { color: #000 !important; }
+
+.getamped_24th_anniversary_templet {
+    position: relative;
+    width: 100%;
+    padding: 0;
+    overflow: hidden;
+}
+
+.getamped_24th_anniversary_templet a:hover,
+.getamped_24th_anniversary_templet a:active,
+.getamped_24th_anniversary_templet a:link {
+    text-decoration: none;
+}
+
+.getamped_24th_anniversary_templet * {
+    box-sizing: border-box;
+    flex-shrink: 0;
+    font-size: inherit;
+    font-weight: 500;
+}
+
+.getamped_24th_anniversary_templet .icon {
+    display: inline-block;
+    width: 3.5rem;
+    height: 3.5rem;
+    image-rendering: pixelated;
+}
+
+.getamped_24th_anniversary_templet .section {
+    position: relative;
+    padding: 0;
+    width: 100%;
+    background: #fff;
+}
+
+.getamped_24th_anniversary_templet section {
+    display: none;
+}
+
+/* header */
+.header {
+    width: 100%;
+    height: 6.25rem;
+    margin: 0 auto;
+}
+
+.header .tabwrap_top h1.menu-title {
+    display: none;
+}
+
+/* 로고 위치 */
+.header > .logo {
+    width: 15.5rem;
+    height: 6.5rem;
+    position: absolute;
+    left: 2rem;
+    top: 3.4rem;
+    opacity: 0.7;
+    background: url(images/home_bt1.png) 50% 50% no-repeat;
+    background-size: contain;
+    text-indent: -1000em;
+    overflow: hidden;
+    display: block;
+    z-index: 10;
+}
+
+.header > .logo:hover {
+    opacity: 1;
+}
+
+/* 오른쪽 메뉴 */
+.header > .e-quick_top {
+    position: absolute;
+    top: 3rem;
+    right: -5rem;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+}
+
+.header > .e-quick_top .today {
+       position: relative;
+    width: 13rem;
+    height: 4.5rem;
+    margin: 0px 0.5rem 0px 0px;
+}
+
+.header > .e-quick_top .today input {
+    position: absolute;
+    left: -9999px;
+}
+.header > .e-quick_top .btn-home_top {
+    width: 14.125rem;
+    height: 4.5rem;
+    text-indent: -9999px;
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    background-position: -226px 0px;
+}
+.header > .e-quick_top .e-btn2,
+.header > .e-quick_top .today label {
+    display: block;
+    background-image: url(./images/bg_quick.png);
+    background-repeat: no-repeat;
+    background-size: auto;
+}
+
+.header > .e-quick_top .today label {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    background-position: 0 0;
+}
+
+.header > .e-quick_top .today input:checked + label {
+    background-position: 0 -6.14375rem;
+}
+
+.header > .e-quick_top .btn-home_top {
+    width: 14.125rem;
+    height: 4.5rem;
+    text-indent: -9999px;
+    overflow: hidden;
+    white-space: nowrap;
+    background-position: -14.125rem 0;
+}
+
+.header > .e-quick_top .btn-home_top:hover {
+    background-position: -14.125rem -6.14375rem;
+}
+
+/* 마우스 스크롤 */
+.motion-a {
+    position: absolute;
+    bottom: 24rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2.5rem;
+    z-index: 10;
+}
+
+.motion-a .chevron {
+    position: absolute;
+    width: 1.75rem;
+    height: 0.5rem;
+    opacity: 0;
+    transform: scale3d(0.5, 0.5, 0.5);
+    animation: move 3s ease-out infinite;
+}
+
+.motion-a .chevron:first-child {
+    animation: move 3s ease-out 1s infinite;
+}
+
+.motion-a .chevron:nth-child(2) {
+    animation: move 3s ease-out 2s infinite;
+}
+
+.motion-a .chevron:before,
+.motion-a .chevron:after {
+    content: ' ';
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 51%;
+    background: #fff;
+}
+
+.motion-a .chevron:before {
+    left: 0;
+    transform: skew(0deg, 30deg);
+}
+
+.motion-a .chevron:after {
+    right: 0;
+    width: 50%;
+    transform: skew(0deg, -30deg);
+}
+
+@keyframes move {
+    25% { opacity: 1; }
+    33% { opacity: 1; transform: translateY(1.875rem); }
+    67% { opacity: 1; transform: translateY(2.5rem); }
+    100% { opacity: 0; transform: translateY(3.4375rem) scale3d(0.5, 0.5, 0.5); }
+}
+
+.motion-a .text {
+    display: block;
+    margin-top: 3.4375rem;
+    margin-left: -1.875rem;
+    font-family: "Helvetica Neue", "Helvetica", Arial, sans-serif;
+    font-size: 0.75rem;
+    color: #fff;
+    text-transform: uppercase;
+    white-space: nowrap;
+    opacity: 0.25;
+    animation: pulse 2s linear alternate infinite;
+}
+
+@keyframes pulse {
+    to { opacity: 1; }
+}
+
+/* 상단 애니메이션 및 텍스트 위치 조절 */
+.animation {
+    position: relative;
+    width: 100%;
+    height: 70rem;
+}
+
+.animation .animation_text {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 35rem;
+    width: 66rem;
+    max-width: 92%;
+    height: 33rem;
+    text-indent: -9999em;
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+    background-image: url(images/animation_text.png);
+    animation: floatcenterUp 3s ease infinite alternate;
+}
+
+@keyframes floatcenterUp {
+    from { transform: translateX(-50%) translateY(0rem); }
+    to { transform: translateX(-50%) translateY(-1.5rem); }
+}
+
+/* 상단 비주얼 */
+.event_top {
+    position: relative;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    height: calc(123.4rem - 11.25rem);
+    background-color: #000;
+    overflow: hidden;
+}
+
+.event_top article {
+    position: relative;
+    margin: 0 auto;
+    padding: 0;
+    width: 100%;
+    max-width: 160rem;
+    height: calc(124rem - 11.25rem);
+    background: url('./images/getamped_24th_anniversary_event_top.png') no-repeat 50% 0;
+    background-size: 160rem auto;
+}
+
+.event_top article p {
+    font-size: 0;
+    text-indent: -9999px;
+}
+
+/* =========================
+   최상단 전체 탭 메뉴 (.tabwrap_top)
+   ========================= */
+.tab_content_box {
+    width: 100%;
+    height: auto !important;
+    background: #000;
+    overflow: hidden;
+}
+
+.tabwrap_top {
+    position: absolute;
+    padding: 0.5rem 0;
+    margin: 0;
+    width: 100%;
+    height: auto;
+    background: #1e0a57;
+    bottom: 0;
+    box-shadow: 0 1rem 1rem 0 rgba(0, 0, 0, 0.2);
+    z-index: 15;
+}
+
+.tabwrap_top .tab_first_menu {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 1rem;
+    width: min(96%, 77rem);
+    height: auto;
+    margin: 1.875rem auto 2.5rem auto !important;
+}
+
+.tabwrap_top .tab_first_menu a {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 12rem;
+    height: 10rem;
+    padding: 1rem 0.5rem;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    background: #181c2b;
+    border: 0.125rem solid #323846;
+    border-radius: 0.875rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.tabwrap_top .tab_first_menu a .ev_num {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #c4c7d0;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+
+.tabwrap_top .tab_first_menu a .ev_icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    margin: 0;
+}
+
+.tabwrap_top .tab_first_menu a .ev_icon img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    opacity: 0.65;
+    filter: grayscale(100%);
+    transition: all 0.2s ease;
+}
+
+.tabwrap_top .tab_first_menu a .ev_tit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.5rem;
+    font-size: 1.125rem;
+    font-weight: 800;
+    color: #5b6275;
+    line-height: 1.25;
+    letter-spacing: -0.04em;
+    word-break: keep-all;
+    transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+
+/* HOVER & ACTIVE 네온 효과 */
+.tabwrap_top .tab_first_menu a:hover,
+.tabwrap_top .tab_first_menu a.active {
+    background: radial-gradient(circle at 50% 45%, #3b1366 0%, #170a3c 75%);
+    border: 0.125rem solid #fff;
+    box-shadow:
+        0 0 0.375rem #fff,
+        0 0 0.875rem #ff3be8,
+        0 0 1.5rem rgba(255, 59, 232, 0.7),
+        inset 0 0 1rem #ff3be8;
+}
+
+.tabwrap_top .tab_first_menu a:hover .ev_num,
+.tabwrap_top .tab_first_menu a.active .ev_num {
+    color: #f7a4ff;
+    text-shadow: 0 0 0.5rem rgba(255, 59, 232, 0.8);
+}
+
+.tabwrap_top .tab_first_menu a:hover .ev_icon img,
+.tabwrap_top .tab_first_menu a.active .ev_icon img {
+    opacity: 1;
+    filter: grayscale(0%) drop-shadow(0 0 0.35rem #ff3be8) drop-shadow(0 0 0.7rem #ff3be8);
+}
+
+.tabwrap_top .tab_first_menu a:hover .ev_tit,
+.tabwrap_top .tab_first_menu a.active .ev_tit {
+    color: #ffffff;
+}
+
+/* EVENT 2 블루/퍼플 네온 */
+.tabwrap_top .tab_first_menu a.tab_f2:hover,
+.tabwrap_top .tab_first_menu a.tab_f2.active {
+    background: radial-gradient(circle at 50% 45%, #241775 0%, #120a3d 75%);
+    border: 0.125rem solid #fff;
+    box-shadow:
+        0 0 0.375rem #fff,
+        0 0 0.875rem #6c42ff,
+        0 0 1.5rem rgba(108, 66, 255, 0.75),
+        inset 0 0 1rem #6c42ff;
+}
+
+.tabwrap_top .tab_first_menu a.tab_f2:hover .ev_num,
+.tabwrap_top .tab_first_menu a.tab_f2.active .ev_num {
+    color: #a49eff;
+    text-shadow: 0 0 0.5rem rgba(108, 66, 255, 0.8);
+}
+
+.tabwrap_top .tab_first_menu a.tab_f2:hover .ev_icon img,
+.tabwrap_top .tab_first_menu a.tab_f2.active .ev_icon img {
+    filter: grayscale(0%) drop-shadow(0 0 0.35rem #6c42ff) drop-shadow(0 0 0.7rem #6c42ff);
+}
+
+/* EVENT 5 그린 네온 */
+.tabwrap_top .tab_first_menu a.tab_f5:hover,
+.tabwrap_top .tab_first_menu a.tab_f5.active {
+    background: radial-gradient(circle at 50% 45%, #163d4a 0%, #120d3a 75%);
+    border: 0.125rem solid #fff;
+    box-shadow:
+        0 0 0.375rem #fff,
+        0 0 0.875rem #42ff7b,
+        0 0 1.5rem rgba(66, 255, 123, 0.7),
+        inset 0 0 1rem #42ff7b;
+}
+
+.tabwrap_top .tab_first_menu a.tab_f5:hover .ev_num,
+.tabwrap_top .tab_first_menu a.tab_f5.active .ev_num {
+    color: #8affad;
+    text-shadow: 0 0 0.5rem rgba(66, 255, 123, 0.8);
+}
+
+.tabwrap_top .tab_first_menu a.tab_f5:hover .ev_icon img,
+.tabwrap_top .tab_first_menu a.tab_f5.active .ev_icon img {
+    filter: grayscale(0%) drop-shadow(0 0 0.35rem #42ff7b) drop-shadow(0 0 0.7rem #42ff7b);
+}
+
+/* =========================
+   상세페이지 섹션 (#s1 ~ #s6) - PC 기본 스타일
+   ========================= */
+#s1 {
+    position: relative;
+    width: 100%;
+    min-height: 183rem;
+    height: auto;
+    overflow: hidden;
+}
+
+.getamped_24th_anniversary_templet section.performance_invitation {
+    display: block;
+    background: url('./images/getamped_24th_anniversary_event_page01.png') 50% 0 no-repeat;
+    background-size: 160rem auto;
+}
+
+section.performance_invitation a.detail-btn {
+    display: block;
+    background: url('./images/detail_button.png') 50% 50% no-repeat;
+    background-size: contain;
+    height: 6.6rem;
+    width: 29rem;
+    bottom: 14.1rem;
+    position: absolute;
+    text-indent: -9999em;
+    left: 50%;
+    transform: translateX(-50%);
+    cursor: pointer;
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+section.performance_invitation a.detail-btn:hover {
+    transform: translateX(-50%) translateY(-0.3rem);
+    filter: brightness(1.12);
+}
+
+/* #s2 */
+#s2 {
+    position: relative;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+    min-height: 211rem;
+}
+
+.getamped_24th_anniversary_templet section.ready_set_stage {
+    display: block;
+    background: url('./images/getamped_24th_anniversary_event_page02.png') 50% 0 no-repeat;
+    background-size: 160rem auto;
+}
+
+section.ready_set_stage a.detail-btn {
+    display: block;
+    background: url('./images/detail_button.png') 50% 50% no-repeat;
+    background-size: contain;
+    height: 6.6rem;
+    width: 29rem;
+    bottom: 14.1rem;
+    position: absolute;
+    text-indent: -9999em;
+    left: 50%;
+    transform: translateX(-50%);
+    cursor: pointer;
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+section.ready_set_stage a.detail-btn:hover {
+    transform: translateX(-50%) translateY(-0.3rem);
+    filter: brightness(1.12);
+}
+
+/* #s3 */
+#s3 {
+    position: relative;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+    min-height: 211rem;
+}
+
+.getamped_24th_anniversary_templet section.shop_of_rising_superstar {
+    display: block;
+    background: url('./images/getamped_24th_anniversary_event_page03.png') 50% 0 no-repeat;
+    background-size: 160rem auto;
+}
+
+section.shop_of_rising_superstar a.detail-btn {
+    display: block;
+    background: url('./images/store_detail_button.png') 50% 50% no-repeat;
+    background-size: contain;
+    height: 6.6rem;
+    width: 29rem;
+    bottom: 14.3rem;
+    position: absolute;
+    text-indent: -9999em;
+    left: 50%;
+    transform: translateX(-50%);
+    cursor: pointer;
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+section.shop_of_rising_superstar a.detail-btn:hover {
+    transform: translateX(-50%) translateY(-0.3rem);
+    filter: brightness(1.12);
+}
+
+/* #s4 */
+#s4 {
+    position: relative;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+    min-height: 210.5rem;
+}
+
+.getamped_24th_anniversary_templet section.fan_stage {
+    display: block;
+    background: url('./images/getamped_24th_anniversary_event_page04.png') 50% 0 no-repeat;
+    background-size: 160rem auto;
+}
+
+section.fan_stage a.photo-frame-btn {
+    position: absolute;
+    top: 90.5rem;
+    left: 50%;
+    transform: translateX(12.9rem);
+    display: block;
+    background: url('./images/photo_frame_btn.png') 50% 50% no-repeat;
+    background-size: contain;
+    width: 22.5rem;
+    height: 7.6rem;
+    text-indent: -9999em;
+    overflow: hidden;
+    cursor: pointer;
+    z-index: 5;
+}
+
+section.fan_stage .fan_stage_btns {
+    position: absolute;
+    bottom: 22rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.875rem;
+    width: 54rem;
+    z-index: 5;
+}
+
+section.fan_stage .fan_stage_btns .website-btn {
+    display: block;
+    width: 24rem;
+    height: 9rem;
+    background-image: url('./images/websites_buttons.png');
+    background-repeat: no-repeat;
+    background-size: 305% 100%;
+    text-indent: -9999em;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+section.fan_stage .fan_stage_btns .website-btn:hover {
+    transform: translateY(-0.2rem);
+    filter: brightness(1.12);
+}
+
+section.fan_stage .fan_stage_btns .btn-june { background-position: 0% 50%; }
+section.fan_stage .fan_stage_btns .btn-naver { background-position: 50% 50%; }
+section.fan_stage .fan_stage_btns .btn-stove { background-position: 100% 50%; }
+
+/* #s5 */
+#s5 {
+    position: relative;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+    min-height: 206rem;
+}
+
+.getamped_24th_anniversary_templet section.pc-cafe_vip_lounge {
+    display: block;
+    background: url('./images/getamped_24th_anniversary_event_page05.png') 50% 0 no-repeat;
+    background-size: 160rem auto;
+}
+
+section.pc-cafe_vip_lounge a.detail-btn {
+    display: block;
+    background: url('./images/detail_button.png') 50% 50% no-repeat;
+    background-size: contain;
+    height: 6.6rem;
+    width: 29rem;
+    bottom: 10.1rem;
+    position: absolute;
+    text-indent: -9999em;
+    left: 50%;
+    transform: translateX(-50%);
+    cursor: pointer;
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+section.pc-cafe_vip_lounge a.detail-btn:hover {
+    transform: translateX(-50%) translateY(-0.3rem);
+    filter: brightness(1.12);
+}
+
+/* #s6 */
+#s6 {
+    position: relative;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+    min-height: 142.5rem;
+}
+
+.getamped_24th_anniversary_templet section.getamped_pass {
+    display: block;
+    background: url('./images/getamped_24th_anniversary_event_page06.png') 50% 0 no-repeat;
+    background-size: 160rem auto;
+}
+
+section.getamped_pass .buttons {
+    position: absolute;
+    bottom: 14.1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 3rem;
+    width: 63rem;
+    z-index: 5;
+}
+
+section.getamped_pass .buttons a {
+    display: block;
+    height: 8rem;
+    width: 31rem;
+    text-indent: -9999em;
+    overflow: hidden;
+    cursor: pointer;
+    background-position: 50% 50%;
+    background-repeat: no-repeat;
+    background-size: contain;
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+section.getamped_pass .buttons .detail-btn:hover {
+    transform: translateY(-0.2rem);
+    filter: brightness(1.12);
+}
+
+section.getamped_pass .buttons .getamped_pass_btn {
+    background-image: url('./images/getamped_pass_button.png') !important;
+}
+
+section.getamped_pass .buttons .detail-btn {
+    background-image: url('./images/detail_button.png');
+}
+
+/* 유의사항 (.caution) */
+.caution {
+    position: relative;
+    width: 100%;
+    background-color: #160d38;
+    padding: 4.4rem 0 5.6rem 0;
+    box-sizing: border-box;
+}
+
+.caution .caution_inner {
+    width: min(90%, 60rem);
+    margin: 0 auto;
+}
+
+.caution .caution_title {
+    margin-bottom: 2.25rem;
+    padding-left: 0.625rem;
+}
+
+.caution .caution_title img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.caution .caution_list > li {
+    position: relative;
+    font-size: 1rem;
+    font-weight: 400;
+    color: #ffbbf6;
+    line-height: 1.625rem;
+    margin-bottom: 0.875rem;
+    letter-spacing: -0.03em;
+}
+
+.caution .caution_list > li img.diamond_ikon {
+    width: auto;
+    height: 1.125rem;
+    vertical-align: middle;
+    padding-right: 0.5rem;
+    display: inline-block;
+}
+
+.caution .caution_sub {
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
+    padding-left: 1.75rem;
+}
+
+.caution .caution_sub li {
+    font-size: 0.9375rem;
+    font-weight: 400;
+    color: #6cf0fc;
+    line-height: 1.625rem;
+    letter-spacing: -0.03em;
+}
+
+/* Footer */
+.pkg_footer {
+    position: relative;
+    width: 100%;
+    height: 4rem;
+    background-color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pkg_footer .copy {
+    width: 90%;
+    text-align: center;
+}
+
+.pkg_footer .copy p {
+    display: block;
+    text-align: center;
+    opacity: 0.5;
+    font: 1rem "dotum", sans-serif;
+    color: #fff;
+}
+
+/* 퀵메뉴 “Top” 버튼 */
+.top-button {
+    position: fixed;
+    bottom: 3rem;
+    right: 2rem;
+    width: 3.75rem;
+    height: 3.75rem;
+    background: #000;
+    color: #e1e1e1;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    font-size: 0.875rem;
+    line-height: 1.15;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s;
+    z-index: 100;
+}
+
+.top-button.visible {
+    opacity: 1;
+    visibility: visible;
+}

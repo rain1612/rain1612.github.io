@@ -1,0 +1,571 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="https://www.w3.org/1999/xhtml">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <link rel="shortcut icon" href="https://gaweb.juneinter.com/getamped/main/favicon/getamped.ico" type="image/x-icon">
+    <link rel="icon" href="https://gaweb.juneinter.com/getamped/main/favicon/getamped.ico" type="image/x-icon">
+    <title>이벤트 교환 상점 & 교환 보상</title>
+    <style type="text/css">
+       html,
+        body {
+            margin: 0;
+            padding: 0;
+            min-width: 760px;
+            overflow-y: scroll;
+            -ms-overflow-style: none;
+            /* 인터넷 익스플로러 */
+            scrollbar-width: none;
+            /* 파이어폭스 */
+        }
+
+        html::-webkit-scrollbar,
+        body::-webkit-scrollbar {
+            display: none;
+            /* 크롬, 사파리, 오페라, 엣지 */
+        }
+
+        /* 스크롤바 제거 */
+        h1,
+        h2,
+        p,
+        td,
+        tr,
+        th,
+        table {
+            margin: 0;
+            padding: 0
+        }
+
+        li {
+            list-style: none;
+        }
+
+        a,
+        img {
+            image-rendering: pixelated;
+            border: none;
+            text-decoration: none;
+        }
+
+        table {
+            border-spacing: 0;
+            border-collapse: collapse;
+            box-sizing: border-box;
+        }
+
+        .event_popup {
+            position: relative;
+            margin-bottom: 15px;
+            padding: 0 13px;
+            width: 720px;
+            font-family: 'Noto Sans KR';
+            font-weight: 400;
+            line-height: 20px;
+            overflow: hidden;
+            margin: 0 auto;
+        }
+
+        .event_popup .header {
+            position: relative;
+            width: 700px;
+            height: 100px;
+            padding-left: 20px;
+        }
+
+        .event_popup .header h1 {
+            position: relative;
+            padding-top: 36px;
+            font-size: 26px;
+            font-weight: 700;
+            color: #333;
+            line-height: 50px;
+            margin-bottom: 10px;
+            text-align: center;
+            letter-spacing: -0.06em;
+        }
+
+        .event_popup .header h1>img {
+            margin-right: 10px;
+            margin-bottom: -8px;
+        }
+
+        .event_popup .item_more {
+            position: relative;
+            margin-bottom: 40px;
+            width: 720px;
+            font-family: 'Noto Sans KR';
+            font-weight: 400;
+            line-height: 20px;
+            overflow: hidden;
+        }
+
+        .event_popup .item_more table {
+            width: 720px;
+            table-layout: fixed
+        }
+
+        .event_popup .item_more table th {
+            font-family: 'Noto Sans KR';
+            font-weight: 400;
+            font-size: 14px;
+            color: #6b6f83;
+            line-height: 18px;
+        }
+
+        .event_popup .item_more table td {
+            font-family: 'Noto Sans KR';
+            font-weight: 400;
+            font-size: 14px;
+            color: #545454;
+            line-height: 16px;
+            background: #fff;
+        }
+
+        .event_popup .item_more table td.bg-y {
+            font-family: 'Noto Sans KR';
+            font-weight: 400;
+            font-size: 14px;
+            color: #545454;
+            line-height: 16px;
+            background: #fdffe0;
+        }
+
+        .event_popup .item_more table th .title {
+            display: inline-block;
+            font-size: 16px;
+        }
+
+        .event_popup .item_more table th {
+            padding: 11px 0;
+            border: 1px solid #969ca6;
+            background: #6e7d9c;
+            font-size: 14px;
+            color: #fff;
+            vertical-align: middle;
+        }
+
+        .event_popup .item_more table th span {
+            font-size: 15px;
+        }
+
+        .event_popup .item_more table td {
+            padding: 13px 10px 18px 10px;
+            border: 1px solid #d6d9df;
+            line-height: 15px;
+            color: #444;
+            font-size: 15px;
+        }
+
+        .event_popup .item_more table img {
+            padding-bottom: 2px;
+        }
+
+        .event_popup .item_more table br {
+            height: 2px;
+        }
+
+        .event_popup .item_more table tr>td>span.item-name {
+            height: 27px;
+            line-height: 24px;
+            display: block;
+            margin: auto auto;
+            padding: 3px 0 3px 0;
+        }
+
+        .event_popup .item_more table tr>td>span.item-name2 {
+            height: 32px;
+            line-height: 17px;
+            display: block;
+            margin: auto auto;
+            padding: 3px 0 3px 0;
+        }
+
+        .event_popup .item_more table tr>td>span.item-name3 {
+            height: 27px;
+            line-height: 15px;
+            display: block;
+            margin: auto auto;
+            padding: 0px 0 13px 0;
+        }
+
+        .event_popup .item_more table tr>td. {
+            background-color: #fffee4;
+        }
+
+        .event_popup .item_more table tr>td. {
+            background-color: #e6ffe4;
+        }
+
+        .item_more_foot {
+            padding-top: 24px;
+            width: calc(100% - 30px);
+            border-top: 1px solid #000;
+            text-align: center;
+            margin: 0 auto 20px auto;
+        }
+
+        .item_more h4 {
+            text-align: center;
+            color: red;
+            letter-spacing: -0.02em;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .item_more h4 span.point {
+            color: green;
+        }
+
+        .item_more h4 li {
+            padding-bottom: 5px;
+        }
+/* 스킨 메달 인게임 착용샷 6종: 양옆 여백 잘라내고 중앙 기준 확대 */
+        #item_accessory1>.item_more table td {
+            padding: 0;
+            overflow: hidden;
+            height: 350px; /* 각 칸의 세로 높이 (필요 시 조절) */
+            vertical-align: middle;
+        }
+       #item_accessory1>.item_more table img {
+            width: 100%;
+            height: 100%;
+            padding-bottom: 0;
+            display: block;
+            object-fit: cover; /* 비율 유지하며 칸에 꽉 차게 (양옆 여백 자동 크롭) */
+            object-position: center center; /* 이미지 정중앙 배치 */
+           transform: scale(1.2);
+}
+    </style>
+</head>
+
+<body>
+
+    <!-- 1. [에로스 하트브레이커], [스테이지 스텝] 액세서리 (인게임 착용샷 2칸 분할) -->
+    <div class="event_popup" id="item_accessory1">
+        <div class="header">
+            <h1><img src="./images/popup6/title_ikon/eros_heartbreaker_ikon.png"><span></span>[에로스 하트브레이커],&nbsp;&nbsp;<img src="./images/popup6/title_ikon/stage_step_ikon.png"><span></span>[스테이지 스텝] 액세서리</h1>
+        </div>
+        <div class="item_more">
+            <table cellpadding="0" cellspacing="0" border="0">
+                <thead>
+                    <tr>
+                        <th colspan="2">
+                            <div class='title'>인게임 착용샷</div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class='' style='text-align: center'><span></span><img src="./images/popup6/ingame/eros_heartbreaker.png"></td>
+                        <td class='' style='text-align: center'><span></span><img src="./images/popup6/ingame/stage_step.png"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 2. 에로스의 서약 (고급) -->
+    <div class="event_popup">
+        <div class="header">
+            <h1><img src="./images/popup6/title_ikon/eros_vow_high_ikon.png"><span></span>에로스의 서약 (고급)</h1>
+        </div>
+        <div class="item_more">
+            <table cellpadding="0" cellspacing="0" border="0">
+                <thead>
+                    <tr>
+                        <th colspan="5">
+                            <div class='title'>구성품 내용</div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class='' style='text-align: center'><span class="item-name">대태도 - 화</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">불타는<br>거인의 창</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">황금 아누비스의<br>가면</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">버닝 힐데</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">히트 재규어<br>기어</span></td>
+                    </tr>
+                    <tr>
+                        <td class='' style='text-align: center'><span class="item-name">황금 팔무법구</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">황룡대찰도</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">수르트 체인</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">네메시스 소울</span></td>
+                        <td class='' style='text-align: center'><span class="item-name3">얼어붙은<br>이클립스<br>스태프</span></td>
+                    </tr>
+                    <tr>
+                        <td class='' style='text-align: center'><span class="item-name2">프로즌<br>디펜더</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">샤이닝<br>블레이드</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">블레이즈 캣</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">엽기 드래곤<br>슈트</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">엘더<br>레비아탄</span></td>
+                    </tr>
+                    <tr>
+                        <td class='' style='text-align: center'><span class="item-name2">와일드 비스트<br>스피릿</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">자석 팔뚝<br>DX</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">홀리 스완</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">쇼크 게베르</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">엘리트<br>글래디에이터</span></td>
+                    </tr>
+                    <tr>
+                        <td class='' style='text-align: center'><span class="item-name">황금 팔괘장</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">다이아 클라바</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">황금 사막의<br>왕관</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">골드<br>롤러 머신</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">라라크 모아이</span></td>
+                    </tr>
+                    <tr>
+                        <td class='' style='text-align: center'><span class="item-name">마몬 그리드</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">쯔바이<br>프리즈</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">암작권</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">골드 쯔바이</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">백호의 건틀릿</span></td>
+                    </tr>
+                </tbody>
+            </table>
+            <h4>※ 사용 시 구성품 중 1종 <span class="point">선택</span>하여 획득합니다.</h4>
+        </div>
+    </div>
+
+    <!-- 3. 에로스의 서약 (중급) -->
+    <div class="event_popup">
+        <div class="header">
+            <h1><img src="./images/popup6/title_ikon/eros_vow_mid_ikon.png"><span></span>에로스의 서약 (중급)</h1>
+        </div>
+        <div class="item_more">
+            <table cellpadding="0" cellspacing="0" border="0">
+                <thead>
+                    <tr>
+                        <th colspan="5">
+                            <div class='title'>구성품 내용</div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class='' style='text-align: center'><span class="item-name">실크모스</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">기간틱 체인</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">레바테인</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">바실리스크</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">북풍과 태양</span></td>
+                    </tr>
+                    <tr>
+                        <td class='' style='text-align: center'><span class="item-name">홀리 렐릭</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">슬리핑 뷰티</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">케미컬 슈트</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">페더 스피어</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">비치 베케이션</span></td>
+                    </tr>
+                    <tr>
+                        <td class='' style='text-align: center'><span class="item-name">달토끼</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">폭파 장화</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">프로메테우스의<br>불꽃</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">스톤 아티스트</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">황혼의 태양</span></td>
+                    </tr>
+                    <tr>
+                        <td class='' style='text-align: center'><span class="item-name2">모노셀로스<br>레이피어</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">베헤모스의<br>해머</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">페르세우스의<br>창</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">컴뱃 슈터</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">엽기 괴수<br>슈트</span></td>
+                    </tr>
+                    <tr>
+                        <td class='' style='text-align: center'><span class="item-name2">염라대왕의<br>무구</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">엘레멘탈 소드</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">롤러 머신</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">꿈먹는 베개</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">마사무네</span></td>
+                    </tr>
+                    <tr>
+                        <td class='' style='text-align: center'><span class="item-name">가디언 스피어</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">썬더 레이븐</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">마키나 네트</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">AMPED 라켓</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">인첸트 소드</span></td>
+                    </tr>
+                </tbody>
+            </table>
+            <h4>※ 사용 시 구성품 중 1종 <span class="point">선택</span>하여 획득합니다.</h4>
+        </div>
+    </div>
+
+    <!-- 4. 에로스의 앙상블 보물상자 -->
+    <div class="event_popup">
+        <div class="header">
+            <h1><img src="./images/popup6/title_ikon/eros_ensemble_treasure_box_ikon.png"><span></span>에로스의 앙상블 보물상자</h1>
+        </div>
+        <div class="item_more">
+            <table cellpadding="0" cellspacing="0" border="0">
+                <thead>
+                    <tr>
+                        <th colspan="5">
+                            <div class='title'>구성품 내용</div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class='' style='text-align: center; color: #e66b27; font-weight: 700;'><span class="item-name">5,000 RM</span></td>
+                        <td class='' style='text-align: center; color: #e66b27; font-weight: 700;'><span class="item-name">1,000 RM</span></td>
+                        <td class='' style='text-align: center; color: #e66b27; font-weight: 700;'><span class="item-name">500 RM</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">1,000,000 GM</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">100,000 GM</span></td>
+                    </tr>
+                    <tr>
+                        <td class='' style='text-align: center'><span class="item-name">50,000 GM</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">10,000 GM</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">5,000 GM</span></td>
+                        <td class='' style='text-align: center'><span class="item-name">1,000 GM</span></td>
+                        <td class='' style='text-align: center'></td>
+                    </tr>
+                </tbody>
+            </table>
+            <h4>※ 사용 시 구성품 중 1종 <span class="point">확률</span>에 따라 획득합니다.</h4>
+        </div>
+    </div>
+
+    <!-- 5. 스페셜 강화카드 상자 -->
+    <div class="event_popup">
+        <div class="header">
+            <h1><img src="./images/popup6/title_ikon/special_reinforcement_card_box_ikon.png"><span></span>스페셜 강화카드 상자</h1>
+        </div>
+        <div class="item_more">
+            <table cellpadding="0" cellspacing="0" border="0">
+                <thead>
+                    <tr>
+                        <th colspan="5">
+                            <div class='title'>구성품 내용</div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class='' style='text-align: center'><span class="item-name3">스페셜<br>STR 카드<br>(이벤트)</span></td>
+                        <td class='' style='text-align: center'><span class="item-name3">스페셜<br>TEC 카드<br>(이벤트)</span></td>
+                        <td class='' style='text-align: center'><span class="item-name3">스페셜<br>SPD 카드<br>(이벤트)</span></td>
+                        <td class='' style='text-align: center'><span class="item-name3">스페셜<br>JMP 카드<br>(이벤트)</span></td>
+                        <td class='' style='text-align: center'><span class="item-name3">스페셜<br>DEF 카드<br>(이벤트)</span></td>
+                    </tr>
+                </tbody>
+            </table>
+            <h4>※ 사용 시 구성품 중 1종 <span class="point">선택</span>하여 획득합니다.</h4>
+        </div>
+    </div>
+
+    <!-- 6. EPIC 기간제 상자 A -->
+    <div class="event_popup">
+        <div class="header">
+            <h1><span></span>EPIC 기간제 상자 A</h1>
+        </div>
+        <div class="item_more">
+            <table cellpadding="0" cellspacing="0" border="0">
+                <thead>
+                    <tr>
+                        <th colspan="5">
+                            <div class='title'>구성품 내용</div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class='' style='text-align: center'><span class="item-name2">팔라딘의 날개<br>(7일)</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">니드호그<br>(7일)</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">천명기린<br>(7일)</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">블리자드 슬래셔<br>(7일)</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">벨로나의 영혼<br>(7일)</span></td>
+                    </tr>
+                    <tr>
+                        <td class='' style='text-align: center'><span class="item-name2">프로스트 스카디<br>(7일)</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">헬카이트<br>(7일)</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">리버스 아케인<br>(7일)</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">메카 슈트<br>(7일)</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">니케의 영혼<br>(7일)</span></td>
+                    </tr>
+                </tbody>
+            </table>
+            <h4>※ 사용 시 구성품 중 1종 <span class="point">선택</span>하여 획득합니다.</h4>
+        </div>
+    </div>
+
+    <!-- 7. EPIC 기간제 상자 B -->
+    <div class="event_popup">
+        <div class="header">
+            <h1><span></span>EPIC 기간제 상자 B</h1>
+        </div>
+        <div class="item_more">
+            <table cellpadding="0" cellspacing="0" border="0">
+                <thead>
+                    <tr>
+                        <th colspan="5">
+                            <div class='title'>구성품 내용</div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class='' style='text-align: center'><span class="item-name3">로스트<br>테크놀로지<br>DX 인형 (7일)</span></td>
+                        <td class='' style='text-align: center'><span class="item-name3">천뇌<br>호랑이의 갑옷<br>(7일)</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">고대숲의 날개<br>(7일)</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">아바돈의 심장<br>(7일)</span></td>
+                        <td class='' style='text-align: center'><span class="item-name3">디스트럭션<br>퀘이크<br>(7일)</span></td>
+                    </tr>
+                    <tr>
+                        <td class='' style='text-align: center'><span class="item-name2">나이트메어 휠<br>(7일)</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">탈론 맨티스<br>(7일)</span></td>
+                        <td class='' style='text-align: center'><span class="item-name3">프로스트<br>타이런트<br>(7일)</span></td>
+                        <td class='' style='text-align: center'><span class="item-name3">다크나이트의<br>잠재된 검<br>(7일)</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">니케의 영혼<br>(7일)</span></td>
+                    </tr>
+                </tbody>
+            </table>
+            <h4>※ 사용 시 구성품 중 1종 <span class="point">선택</span>하여 획득합니다.</h4>
+        </div>
+    </div>
+
+    <!-- 8. EPIC 기간제 상자 C -->
+    <div class="event_popup">
+        <div class="header">
+            <h1><span></span>EPIC 기간제 상자 C</h1>
+        </div>
+        <div class="item_more">
+            <table cellpadding="0" cellspacing="0" border="0">
+                <thead>
+                    <tr>
+                        <th colspan="5">
+                            <div class='title'>구성품 내용</div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class='' style='text-align: center'><span class="item-name2">기간틱 슈트<br>(7일)</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">바이스 매드니스<br>(7일)</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">퍼스트 엑소시즘<br>(7일)</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">헤비 데몰리셔<br>(7일)</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">아몬의 혼<br>(7일)</span></td>
+                    </tr>
+                    <tr>
+                        <td class='' style='text-align: center'><span class="item-name2">봉황비조<br>(7일)</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">신목의 꼬리<br>(7일)</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">금지된 마도서<br>(7일)</span></td>
+                        <td class='' style='text-align: center'><span class="item-name3">불타오르는<br>용의 꼬리<br>(7일)</span></td>
+                        <td class='' style='text-align: center'><span class="item-name2">니케의 영혼<br>(7일)</span></td>
+                    </tr>
+                </tbody>
+            </table>
+            <h4>※ 사용 시 구성품 중 1종 <span class="point">선택</span>하여 획득합니다.</h4>
+        </div>
+    </div>
+
+    <!-- 하단 닫기 버튼 -->
+    <div class="item_more_foot">
+        <span class="button l_d strong">
+            <a href="#clse" onclick="javascript:self.close();" style="width:178px"><img src="images/esc_bt.png" /></a>
+        </span>
+    </div>
+
+</body>
+
+</html>

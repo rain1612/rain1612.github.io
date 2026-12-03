@@ -1,0 +1,545 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="https://www.w3.org/1999/xhtml">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <link rel="shortcut icon" href="https://gaweb.juneinter.com/getamped/main/favicon/getamped.ico" type="image/x-icon">
+    <link rel="icon" href="https://gaweb.juneinter.com/getamped/main/favicon/getamped.ico" type="image/x-icon">
+    <title>겟앰패스 : 에로스의 세레나데</title>
+    <style type="text/css">
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            min-width: 760px;
+            overflow-y: scroll;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            caret-color: transparent;
+        }
+
+        html::-webkit-scrollbar,
+        body::-webkit-scrollbar {
+            display: none;
+        }
+
+        h1,
+        h2,
+        p,
+        td,
+        tr,
+        th,
+        table {
+            margin: 0;
+            padding: 0
+        }
+
+        li {
+            list-style: none;
+        }
+
+        a,
+        img {
+            image-rendering: pixelated;
+            border: none;
+            text-decoration: none;
+        }
+
+        table {
+            border-spacing: 0;
+            border-collapse: collapse;
+            box-sizing: border-box;
+        }
+
+        .event_popup {
+            position: relative;
+            margin-bottom: 15px;
+            padding: 0 13px;
+            width: 720px;
+            font-family: 'Noto Sans KR';
+            font-weight: 400;
+            line-height: 20px;
+            overflow: hidden;
+            margin: 0 auto;
+        }
+
+        .event_popup .header {
+            position: relative;
+            width: 700px;
+            height: auto;
+            padding-left: 20px;
+        }
+
+        .event_popup .header h1 {
+            position: relative;
+            padding-top: 36px;
+            font-size: 26px;
+            font-weight: 700;
+            color: #333;
+            line-height: 50px;
+            margin-bottom: 10px;
+            text-align: center;
+            letter-spacing: -0.06em;
+        }
+
+        .event_popup .header h1>img {
+            margin-right: 10px;
+            margin-bottom: -10px;
+        }
+
+        .event_popup .item_more {
+            position: relative;
+            margin-bottom: 32px;
+            width: 720px;
+            font-family: 'Noto Sans KR';
+            font-weight: 400;
+            line-height: 20px;
+            overflow: hidden;
+        }
+
+        .event_popup .item_more table {
+            width: 100%;
+            table-layout: fixed;
+        }
+
+        .event_popup .item_more table th {
+            padding: 11px 0;
+            border: 1px solid #969ca6;
+            background: #6e7d9c;
+            font-size: 14px;
+            color: #fff;
+            vertical-align: middle;
+            font-family: 'Noto Sans KR';
+            font-weight: 400;
+            line-height: 18px;
+        }
+
+        .event_popup .item_more table tr.long>td {
+            padding: 10px 9px 10px 9px;
+            border: 1px solid #afb2b9;
+            line-height: 18px;
+            color: #444;
+            font-size: 14px;
+            font-family: 'Noto Sans KR';
+            font-weight: 400;
+            background: #fff;
+            text-align: center;
+        }
+
+        .event_popup .item_more table td {
+            padding: 15px 9px 15px 9px;
+            border: 1px solid #afb2b9;
+            line-height: 18px;
+            color: #444;
+            font-size: 14px;
+            font-family: 'Noto Sans KR';
+            font-weight: 400;
+            background: #fff;
+            text-align: center;
+        }
+
+        /* 기본 보상 일반 배경색 (Lv.4 에로스의 앙상블 보물상자 계열의 연한 색) */
+        .event_popup .item_more table tr>td:nth-child(2),
+        .event_popup .item_more table tr>td:nth-child(3) {
+            background-color: #f9f2f4;
+            color: #111;
+        }
+
+        /* 프리미엄 보상 일반 배경색 (Lv.15 에로스의 서약 계열의 연한 색) */
+        .event_popup .item_more table tr>td:nth-child(4),
+        .event_popup .item_more table tr>td:nth-child(5) {
+            background-color: #fcf0fc;
+            color: #111;
+        }
+
+        /* 중요 보상 1: 에로스의 앙상블 보물상자 강조 색상 */
+        .event_popup .item_more table td.bg-rose {
+            background-color: #ecd8dc !important;
+            color: #111;
+            z-index: 2;
+        }
+
+        /* 중요 보상 2: 에로스의 서약 및 핵심 액세서리/확장권 강조 색상 */
+        .event_popup .item_more table td.bg-pink {
+            background-color: #f4ccf4 !important;
+            color: #111;
+        }
+
+        .item_more h4 {
+            text-align: left;
+            color: red;
+            letter-spacing: -0.02em;
+            font-weight: 600;
+            font-size: 15px;
+            margin-block-end: 0 !important;
+            padding-top: 15px;
+        }
+
+        .item_more h4 ul {
+            margin: 0;
+            padding: 0;
+        }
+
+        .item_more h4 li {
+            padding-bottom: 5px;
+        }
+
+        .item_more_foot {
+            padding-top: 24px;
+            width: calc(100% - 30px);
+            border-top: 1px solid #000;
+            text-align: center;
+            margin: 0 auto 20px auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="event_popup">
+        <div class="header">
+            <!-- 타이틀 영역 -->
+            <h1><span></span>[이벤트] 겟앰패스 : 에로스의 세레나데</h1>
+        </div>
+
+        <div class="item_more">
+            <table cellpadding="0" cellspacing="0" border="0">
+                <thead>
+                    <tr>
+                        <th width="15%">달성 패스 LV</th>
+                        <th width="35%">기본 보상</th>
+                        <th width="10%">수량</th>
+                        <th width="30%">프리미엄 보상</th>
+                        <th width="10%">수량</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Lv.2</td>
+                        <td>[정액제] 프리패스 이용권 3일</td>
+                        <td>1</td>
+                        <td>EPIC 기간제 상자 A</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>Lv.3</td>
+                        <td>최상급 공격강화 소재(5개) 상자</td>
+                        <td>1</td>
+                        <td>최상급 공격강화 소재(5개) 상자</td>
+                        <td>1</td>
+                    </tr>
+                    <tr class="long">
+                        <td>Lv.4</td>
+                        <td class="bg-rose">에로스의 앙상블 보물상자</td>
+                        <td class="bg-rose">5</td>
+                        <td>[정액제]<br>프리패스 골드 이용권 3일</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>Lv.5</td>
+                        <td>[낚시] 피쉬 파인더 3일</td>
+                        <td>1</td>
+                        <td>상점 액세서리 상자</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>Lv.6</td>
+                        <td>[낚시] 가방 확장 3일</td>
+                        <td>1</td>
+                        <td>액세서리 옵션 커스텀 카드</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>Lv.7</td>
+                        <td>24주년 강화 카드</td>
+                        <td>1</td>
+                        <td>[강화] 액세서리 강화 분리</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>Lv.8</td>
+                        <td>[채광] 채광용 드릴 3일</td>
+                        <td>1</td>
+                        <td>최상급 내성강화 소재(5개) 상자</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>Lv.9</td>
+                        <td>최상급 내성강화 소재(5개) 상자</td>
+                        <td>1</td>
+                        <td>속성 강화 방지 카드</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>Lv.10</td>
+                        <td class="bg-rose">에로스의 앙상블 보물상자</td>
+                        <td class="bg-rose">5</td>
+                        <td>EPIC 기간제 상자 B</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>Lv.11</td>
+                        <td>액세서리 강화 슬롯 확장 카드</td>
+                        <td>1</td>
+                        <td>[봉인] 액세서리 봉인 해제권</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>Lv.12</td>
+                        <td>+10 속성 공격강화 소재 상자</td>
+                        <td>1</td>
+                        <td>+11 속성 공격강화 소재 상자</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>Lv.13</td>
+                        <td>+10 속성 내성강화 소재 상자</td>
+                        <td>1</td>
+                        <td>스페셜 강화카드 상자</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>Lv.14</td>
+                        <td>최상급 공격강화 소재(5개) 상자</td>
+                        <td>1</td>
+                        <td>액세서리 옵션 커스텀 카드</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>Lv.15</td>
+                        <td>24주년 강화 카드</td>
+                        <td>1</td>
+                        <td class="bg-pink">에로스의 서약 (중급)</td>
+                        <td class="bg-pink">1</td>
+                    </tr>
+                    <tr>
+                        <td>Lv.16</td>
+                        <td class="bg-rose">에로스의 앙상블 보물상자</td>
+                        <td class="bg-rose">5</td>
+                        <td>액세서리 커스텀 슬롯 확장 카드</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>Lv.17</td>
+                        <td>[낚시] 피쉬 파인더 3일</td>
+                        <td>1</td>
+                        <td>EPIC 기간제 상자 C</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>Lv.18</td>
+                        <td>[낚시] 가방 확장 3일</td>
+                        <td>1</td>
+                        <td>속성 강화 방지 카드</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>Lv.19</td>
+                        <td>+10 속성 공격강화 소재 상자</td>
+                        <td>1</td>
+                        <td>최상급 공격강화 소재(5개) 상자</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>Lv.20</td>
+                        <td>[채광] 채광용 드릴 3일</td>
+                        <td>1</td>
+                        <td>+11 속성 공격강화 소재 상자</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>Lv.21</td>
+                        <td>+10 속성 내성강화 소재 상자</td>
+                        <td>1</td>
+                        <td>코디 액세서리 숨김 이용권 3일</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>Lv.22</td>
+                        <td class="bg-rose">에로스의 앙상블 보물상자</td>
+                        <td class="bg-rose">5</td>
+                        <td>[강화] 액세서리 강화 분리</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>Lv.23</td>
+                        <td>24주년 강화 카드</td>
+                        <td>1</td>
+                        <td>액세서리 옵션 커스텀 카드</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>Lv.24</td>
+                        <td>[낚시] 피쉬 파인더 3일</td>
+                        <td>1</td>
+                        <td>EPIC 기간제 상자 A</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>Lv.25</td>
+                        <td>[낚시] 가방 확장 3일</td>
+                        <td>1</td>
+                        <td>24주년 옵션 커스텀 카드</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>Lv.26</td>
+                        <td>[채광] 채광용 드릴 3일</td>
+                        <td>1</td>
+                        <td>+11 속성 내성강화 소재 상자</td>
+                        <td>1</td>
+                    </tr>
+                    <tr class="long">
+                        <td>Lv.27</td>
+                        <td>최상급 내성강화 소재(5개) 상자</td>
+                        <td>1</td>
+                        <td>[스킨]<br>아바타 파일 스킨 추가(RM)</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>Lv.28</td>
+                        <td class="bg-rose">에로스의 앙상블 보물상자</td>
+                        <td class="bg-rose">5</td>
+                        <td>속성 강화 방지 카드</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>Lv.29</td>
+                        <td>최상급 공격강화 소재(5개) 상자</td>
+                        <td>1</td>
+                        <td>24주년 옵션 커스텀 카드</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>Lv.30</td>
+                        <td class="bg-pink">에로스의 서약 (중급)</td>
+                        <td class="bg-pink">1</td>
+                        <td>액세서리 커스텀 슬롯 확장 카드</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>Lv.31</td>
+                        <td>24주년 강화 카드</td>
+                        <td>1</td>
+                        <td>EPIC 기간제 상자 B</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>Lv.32</td>
+                        <td>+10 속성 공격강화 소재 상자</td>
+                        <td>1</td>
+                        <td class="bg-pink">에로스의 서약 (고급)</td>
+                        <td class="bg-pink">1</td>
+                    </tr>
+                    <tr>
+                        <td>Lv.33</td>
+                        <td class="bg-rose">에로스의 앙상블 보물상자</td>
+                        <td class="bg-rose">5</td>
+                        <td>24주년 옵션 커스텀 카드</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>Lv.34</td>
+                        <td>+10 속성 내성강화 소재 상자</td>
+                        <td>1</td>
+                        <td>+11 속성 내성강화 소재 상자</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>Lv.35</td>
+                        <td>최상급 내성강화 소재(5개) 상자</td>
+                        <td>1</td>
+                        <td>속성 강화 방지 카드</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>Lv.36</td>
+                        <td>[낚시] 피쉬 파인더 3일</td>
+                        <td>1</td>
+                        <td>+11 속성 공격강화 소재 상자</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>Lv.37</td>
+                        <td>[낚시] 가방 확장 3일</td>
+                        <td>1</td>
+                        <td>24주년 옵션 커스텀 카드</td>
+                        <td>1</td>
+                    </tr>
+                    <tr class="long">
+                        <td>Lv.38</td>
+                        <td class="bg-rose">에로스의 앙상블 보물상자</td>
+                        <td class="bg-rose">5</td>
+                        <td class="bg-pink">[이벤트]<br>최대 스킨 등록 개수 확장권</td>
+                        <td class="bg-pink">1</td>
+                    </tr>
+                    <tr>
+                        <td>Lv.39</td>
+                        <td>24주년 강화 카드</td>
+                        <td>1</td>
+                        <td>EPIC 기간제 상자 C</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>Lv.40</td>
+                        <td>[채광] 채광용 드릴 3일</td>
+                        <td>1</td>
+                        <td class="bg-pink">[에로스 하트브레이커] 액세서리</td>
+                        <td class="bg-pink">1</td>
+                    </tr>
+                    <tr>
+                        <td>Lv.41</td>
+                        <td>액세서리 강화 슬롯 확장 카드</td>
+                        <td>1</td>
+                        <td>24주년 옵션 커스텀 카드</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>Lv.42</td>
+                        <td>+10 속성 공격강화 소재 상자</td>
+                        <td>1</td>
+                        <td>+11 속성 내성강화 소재 상자</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>Lv.43</td>
+                        <td class="bg-rose">에로스의 앙상블 보물상자</td>
+                        <td class="bg-rose">5</td>
+                        <td>액세서리 옵션 커스텀 카드</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>Lv.44</td>
+                        <td>+10 속성 내성강화 소재 상자</td>
+                        <td>1</td>
+                        <td class="bg-pink">+15 속성 공격강화 소재 상자</td>
+                        <td class="bg-pink">1</td>
+                    </tr>
+                    <tr>
+                        <td>Lv.45</td>
+                        <td class="bg-pink">[스테이지 스텝] 코디 액세서리</td>
+                        <td class="bg-pink">1</td>
+                        <td class="bg-pink">[에로스의 축복] 앰블럼</td>
+                        <td class="bg-pink">1</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>
+                <ul>
+                    <li>※ 2026년 12월 16일(수) 정기점검 전 까지 이용 및 달성 보상을 수령하실 수 있습니다.</li>
+                    <li>※ [이벤트] 최대 스킨 등록 개수 확장권은 스킨 슬롯 최대치 상태(99개)에서 사용 할 수 있습니다.</li>
+                </ul>
+            </h4>
+        </div>
+    </div>
+
+    <div class="item_more_foot">
+        <span class="button l_d strong">
+            <a href="#clse" onclick="javascript:self.close();" style="width:178px"><img src="images/esc_bt.png" /></a>
+        </span>
+    </div>
+
+</body>
+
+</html>

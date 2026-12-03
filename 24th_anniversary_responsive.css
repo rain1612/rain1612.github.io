@@ -1,0 +1,413 @@
+/* pandora_responsive.css - 반응형 웹 전용 CSS */
+
+html {
+  font-size: 100%;
+  box-sizing: border-box;
+}
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+  font-family: 'NanumSquare', sans-serif;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+h1 { font-size: 2rem; margin: 1rem 0; }
+h2 { font-size: 1.75rem; margin: 0.875rem 0; }
+h3 { font-size: 1.5rem; margin: 0.75rem 0; }
+
+/* 이미지 반응형 처리 */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 탭 메뉴 */
+.tab_first_menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* Swiper 슬라이드 */
+.swiper-container {
+  width: 100%;
+  height: auto;
+}
+
+.swiper-slide {
+  width: 80vw;
+  height: auto;
+}
+
+/* 미디어 쿼리 - 폰트 사이즈 조정 */
+@media (min-width: 600px) {
+  html { font-size: 10px; } /* 18px */
+}
+@media (min-width: 768px) {
+  html { font-size: 12px; } /* 20px */
+}
+@media (min-width: 1024px) {
+  html { font-size: 14px; } /* 22px */
+}
+@media (min-width: 1200px) {
+  html { font-size: 16px; } /* 24px */
+}
+   /* iphone 678 */
+            @media screen and (max-width: 375px){
+                  html { font-size: 10px; } /* 기본폰트 */
+            }
+            
+            /* iphone 5 & se */
+            @media screen and (max-width: 320px){
+                  html { font-size: 8px; } /* 기본폰트 */
+            }
+
+/* 24th_anniversary_responsive.css - PC 및 모바일(중앙 1250px 기준 크롭 & 리사이징) */
+
+/* 1. PC (1251px 이상): 기본 16px 고정 */
+@media (min-width: 1251px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+/* 2. 태블릿 & 모바일 (1250px 이하):
+   상세페이지 배경 이미지(2560px -> 204.8vw)와 높이/버튼을 vw 단위로 직접 리사이징 */
+@media (max-width: 1250px) {
+
+  
+       .motion-a {
+      display: none !important;
+    }
+      .logo {
+        opacity: 1 !important;
+      }
+      .header > .e-quick_top {
+        display: none !important;
+      }
+    .animation .animation_text{
+      animation:exit !important;
+}
+
+
+    /* 상단 비주얼 영역 */
+    .event_top {
+        height: 143.552vw !important;
+    }
+
+    .event_top article {
+        max-width: none !important;
+        height: 144.32vw !important;
+        background-size: 204.8vw auto !important;
+        background-position: 50% 0 !important;
+    }
+
+    .animation {
+        height: 89.6vw !important;
+    }
+
+    .animation .animation_text {
+        top: 44.8vw !important;
+        width: 84.48vw !important;
+        height: 42.24vw !important;
+    }
+
+    .header > .logo {
+        width: 19.84vw !important;
+        height: 8.32vw !important;
+        left: 2.56vw !important;
+        top: 4.352vw !important;
+    }
+
+    .header > .e-quick_top {
+        top: 3.84vw !important;
+        right: 2.56vw !important;
+    }
+
+    .header > .e-quick_top .today {
+        width: 16.64vw !important;
+        height: 5.76vw !important;
+        margin-right: 0.64vw !important;
+    }
+
+    .header > .e-quick_top .e-btn2,
+    .header > .e-quick_top .today label {
+        background-size: 36.16vw auto !important;
+    }
+
+    .header > .e-quick_top .today input:checked + label {
+        background-position: 0 -7.864vw !important;
+    }
+
+    .header > .e-quick_top .btn-home_top {
+        width: 18.08vw !important;
+        height: 5.76vw !important;
+        background-position: -18.08vw 0 !important;
+    }
+
+    .header > .e-quick_top .btn-home_top:hover {
+        background-position: -18.08vw -7.864vw !important;
+    }
+
+    .motion-a {
+        bottom: 30.72vw !important;
+    }
+
+    /* =========================================================
+       상세페이지 탭 (#s1 ~ #s6) 배경 및 버튼 모바일/태블릿 리사이징
+       position: relative !important 로 각 섹션 내부에 버튼 위치 고정
+       ========================================================= */
+    .getamped_24th_anniversary_templet section.performance_invitation,
+    .getamped_24th_anniversary_templet section.ready_set_stage,
+    .getamped_24th_anniversary_templet section.shop_of_rising_superstar,
+    .getamped_24th_anniversary_templet section.fan_stage,
+    .getamped_24th_anniversary_templet section.pc-cafe_vip_lounge,
+    .getamped_24th_anniversary_templet section.getamped_pass,
+    #s1, #s2, #s3, #s4, #s5, #s6 {
+        position: relative !important;
+        background-size: 204.8vw auto !important;
+        background-position: 50% 0 !important;
+        background-repeat: no-repeat !important;
+    }
+
+    /* 각 탭 섹션 세로 높이 비율 동기화 */
+    #s1 { min-height: 234.24vw !important; }
+    #s2 { min-height: 270.08vw !important; }
+    #s3 { min-height: 270.08vw !important; }
+    #s4 { min-height: 269.44vw !important; }
+    #s5 { min-height: 263.68vw !important; }
+    #s6 { min-height: 182.4vw !important; }
+
+    /* #s1, #s2 보상 자세히 보기 버튼 (14.1rem -> 18.048vw) */
+    section.performance_invitation a.detail-btn,
+    section.ready_set_stage a.detail-btn {
+        width: 37.12vw !important;
+        height: 8.448vw !important;
+        bottom: 18.048vw !important;
+        background-size: contain !important;
+    }
+
+    /* #s3 교환상점 자세히 보기 버튼 (14.3rem -> 18.304vw) */
+    section.shop_of_rising_superstar a.detail-btn {
+        width: 37.12vw !important;
+        height: 8.448vw !important;
+        bottom: 18.304vw !important;
+        background-size: contain !important;
+    }
+
+    /* #s4 포토 프레임 다운로드 버튼 & 하단 홈페이지 버튼 3종 */
+    section.fan_stage a.photo-frame-btn {
+        top: 115.84vw !important;
+        transform: translateX(16.512vw) !important;
+        width: 28.8vw !important;
+        height: 9.728vw !important;
+        background-size: contain !important;
+    }
+
+    section.fan_stage .fan_stage_btns {
+        bottom: 28.16vw !important;
+        width: 69.12vw !important;
+        gap: 1.12vw !important;
+        flex-direction: row !important;
+    }
+
+    section.fan_stage .fan_stage_btns .website-btn {
+        width: 30.72vw !important;
+        height: 11.52vw !important;
+        background-size: 305% 100% !important;
+    }
+
+    /* #s5 보상 자세히 보기 버튼 (10.1rem -> 12.928vw) */
+    section.pc-cafe_vip_lounge a.detail-btn {
+        width: 37.12vw !important;
+        height: 8.448vw !important;
+        bottom: 12.928vw !important;
+        background-size: contain !important;
+    }
+
+    /* #s6 겟앰패스 버튼 2종 (14.1rem -> 18.048vw) */
+    section.getamped_pass .buttons {
+        bottom: 18.048vw !important;
+        width: 80.64vw !important;
+        gap: 3.84vw !important;
+    }
+
+    section.getamped_pass .buttons a {
+        width: 39.68vw !important;
+        height: 10.24vw !important;
+        background-size: contain !important;
+    }
+
+    /* 태블릿(769px ~ 1250px) 상단 탭 메뉴 비율 스케일링 */
+    .tabwrap_top {
+        padding: 0.64vw 0 !important;
+    }
+
+    .tabwrap_top .tab_first_menu {
+        width: 96% !important;
+        gap: 1.28vw !important;
+        margin: 2.4vw auto 3.2vw auto !important;
+    }
+
+    .tabwrap_top .tab_first_menu a {
+        max-width: 15.36vw !important;
+        height: 12.8vw !important;
+        padding: 1.28vw 0.64vw !important;
+        border-radius: 1.12vw !important;
+    }
+
+    .tabwrap_top .tab_first_menu a .ev_num {
+        font-size: 1.536vw !important;
+    }
+
+    .tabwrap_top .tab_first_menu a .ev_icon {
+        width: 4.48vw !important;
+        height: 4.48vw !important;
+    }
+
+    .tabwrap_top .tab_first_menu a .ev_tit {
+        min-height: 3.2vw !important;
+        font-size: 1.44vw !important;
+    }
+}
+
+/* 3. 모바일 (768px 이하):
+   상단 탭 메뉴를 3열 2줄 그리드로 배치하고 유의사항/푸터 가독성 보정 */
+@media (max-width: 768px) {
+
+     
+       .motion-a {
+      display: none !important;
+    }
+      .logo {
+        opacity: 1 !important;
+      }
+      .header > .e-quick_top {
+        display: none !important;
+      }
+    .animation .animation_text{
+      animation:exit !important;
+}
+
+    .event_top {
+        height: auto !important;
+    }
+
+    .event_top article {
+        height: 122vw !important;
+    }
+
+    .header {
+        height: auto !important;
+    }
+
+    .tabwrap_top {
+        position: relative !important;
+        bottom: auto !important;
+        padding: 12px 0 !important;
+    }
+
+    .tabwrap_top .tab_first_menu {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 8px !important;
+        width: 94% !important;
+        margin: 6px auto !important;
+    }
+
+    .tabwrap_top .tab_first_menu a {
+        max-width: none !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 92px !important;
+        padding: 8px 4px !important;
+        border-radius: 10px !important;
+    }
+
+    .tabwrap_top .tab_first_menu a .ev_num {
+        font-size: 11px !important;
+    }
+
+    .tabwrap_top .tab_first_menu a .ev_icon {
+        width: 30px !important;
+        height: 30px !important;
+        margin: 4px 0 !important;
+    }
+
+    .tabwrap_top .tab_first_menu a .ev_tit {
+        min-height: 28px !important;
+        font-size: 12px !important;
+        line-height: 1.2 !important;
+    }
+
+    /* 유의사항 영역 모바일 가독성 보정 */
+    .caution {
+        padding: 36px 0 48px 0 !important;
+    }
+
+    .caution .caution_inner {
+        width: 92% !important;
+        max-width: none !important;
+    }
+
+    .caution .caution_title {
+        margin-bottom: 20px !important;
+        padding-left: 0 !important;
+    }
+
+    .caution .caution_title img {
+        height: 26px !important;
+        width: auto !important;
+    }
+
+    .caution .caution_list > li {
+        font-size: 13.5px !important;
+        line-height: 1.55 !important;
+        margin-bottom: 12px !important;
+    }
+
+    .caution .caution_list > li img.diamond_ikon {
+        height: 14px !important;
+        padding-right: 6px !important;
+    }
+
+    .caution .caution_sub {
+        padding-left: 20px !important;
+        margin-top: 6px !important;
+        margin-bottom: 12px !important;
+    }
+
+    .caution .caution_sub li {
+        font-size: 12.5px !important;
+        line-height: 1.5 !important;
+    }
+
+    /* 푸터 및 TOP 버튼 모바일 고정 크기 */
+    .pkg_footer {
+        height: 52px !important;
+    }
+
+    .pkg_footer .copy p {
+        font-size: 12px !important;
+    }
+
+    .top-button {
+        bottom: 20px !important;
+        right: 16px !important;
+        width: 46px !important;
+        height: 46px !important;
+        font-size: 11px !important;
+    }
+}
