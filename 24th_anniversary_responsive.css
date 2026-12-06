@@ -110,7 +110,7 @@ img {
     .event_top article {
         max-width: none !important;
         height: 144.32vw !important;
-        background-size: 204.8vw auto !important;
+        background-size: 120.8vw auto !important;
         background-position: 50% 0 !important;
     }
 
@@ -118,10 +118,10 @@ img {
         height: 89.6vw !important;
     }
 
-    .animation .animation_text {
-        top: 44.8vw !important;
-        width: 84.48vw !important;
-        height: 42.24vw !important;
+     .animation .animation_text {
+        top: 12.8vw !important;
+        width: 91.48vw !important;
+        height: 47.24vw !important;
     }
 
     .header > .logo {
