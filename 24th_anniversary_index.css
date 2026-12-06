@@ -291,7 +291,18 @@ body {
     font-size: 0;
     text-indent: -9999px;
 }
-
+@media (min-width: 768px) {
+   
+.event_top article {
+    position: relative;
+    margin: 0 auto;
+    padding: 0;
+    width: 100%;
+    height: calc(124rem - 11.25rem);
+    background: url('./images/mobile_mian_top.png') no-repeat 50% 0;
+    background-size: 160rem auto;
+} 
+}
 /* =========================
    최상단 전체 탭 메뉴 (.tabwrap_top)
    ========================= */
