@@ -291,7 +291,7 @@ body {
     font-size: 0;
     text-indent: -9999px;
 }
-@media (min-width: 768px) {
+@media (max-width: 768px) {
    
 .event_top article {
     position: relative;
